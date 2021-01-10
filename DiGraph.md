@@ -1,6 +1,8 @@
 # (class)DiGraph(GraphInterface)
 
 ------------>**Terminology of class**
+- from src.GraphInterface import GraphInterface  
+- from src.node import Node  
 
 - mc - Responsible for the number of actions performed on the changes in the graph
 - int num_of_edges - Count the edge in the graph
