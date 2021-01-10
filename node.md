@@ -14,11 +14,9 @@ Responsible for the vertices of a graph
 -geo_location pos =save the position of the vertex
 
 **`#---------------------->**Realizations**<--------------------------#`**
-***
-
 
 --->constructor---> def __init__(self, id, tag=0, weight=0.0, info=None, pos=None) 
-# Initializes the values of the class
+ֿ#Initializes the values of the class
 
 ------------------> def __str__(self):
 #This method returns the string representation of the object
