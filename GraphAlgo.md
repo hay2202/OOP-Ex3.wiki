@@ -34,146 +34,92 @@ Depth-first search (DFS) is an algorithm for traversing or searching tree or gra
 
 **`#-------------->**Realizations**<-----------------------#`** 
 
-  1.     public DWGraph_Algo() 
-        // A constructor that creates a new graph without values
+###   def __init__(self, g: GraphInterface = None):  
+         A constructor that creates a new graph without values
    
 ---------------  
- 2.   
-        public DWGraph_Algo(directed_weighted_graph g)
-        // init to graph
+### def dijkstra(g, src, dest):  
+       Function description
+Dijkstra's algorithm useful to find the shortest path between two given nodes,
+ * in a weighted directed graph. It picks the unvisited vertex with the lowest distance,
+ * calculates the distance through it to each unvisited neighbor, and updates
+ * the neighbor's distance if smaller. Mark visited when done with neighbors.
+ * 'w' - is for calculate the distance to this vertex.
+ * 'info' - is for mark if the vertex visited.
+ * 'path' - {} for each vertex to save his parent and rebuild into a list.
+ * Time complexity: O(E+VLOGV)
 
+---------------  
+### def dfs(key: int, g: GraphInterface, k):  
 
+ Function description    
+         * Get a list, graph, and key  
+         * Put the vertex in the stack and put the vertex in the list and mark the vertex we got  
+         * Find the first organ from the stack  
+         * Put the whole edge into a list  
+         * Going through the whole edge and asking if we did not go over the vertex that is on the side  
+         * If we did not go through it then put it into our data structures and continue like this to go through the whole graph      
+
+---------------  
+### def reset(g):  
+    
+ Resets the weight, tag and info users after performing dfs or and transpose.   
+
+---------------    
+### def transpose(g: GraphInterface):    
+   
+  Invert all the sides of the graph, turn the direction of the sides. 
+
+---------------  
 ***
 
 **`-------------------**Realizations of Interfaces**--------------------`** 
+  
+### def get_graph(self) -> GraphInterface:  
+         
+        return: the directed graph on which the algorithm works on.
 
-1.        @Override
-        public void init(directed_weighted_graph g)
-        
-        //Init the graph on which this set of algorithms operates on.
+---------------  
+### def load_from_json(self, file_name: str) -> bool:  
 
----------------
+        Loads a graph from a json file.
+        @param file_name: The path to the json file
+        @returns True if the loading was successful, False o.w.
 
-2.      @Override
-        public directed_weighted_graph getGraph()
-        
-        //Return the underlying graph of which this class works.
----------------
- 3.       @Override
-            public directed_weighted_graph copy()
-            
-            // Compute a deep copy of this graph.
-            * the node_id stay the same as the original.
-            * The method getting a set of all the nodes in the graph,
-            * with all their neighbours and copying them to a new node in a new graph.
-            *
-            * @return deep copy of the graph.
----------------
+---------------  
+### def save_to_json(self, file_name: str) -> bool:  
 
-4.         @Override
-        public boolean isConnected() 
+        Saves the graph in JSON format to a file
+        @param file_name: The path to the out file
+        @return: True if the save was successful, False o.w.
+---------------  
+### def shortest_path(self, id1: int, id2: int) -> (float, list):  
 
-        //Returns true if and only if (iff) there is a valid path from each node to each
-        * other node.
----------------
-5.        @Override
-        public double shortestPathDist(int src, int dest)
-        
-        // The method go through the vertices from the start node to the destination node
-        * by using Dijkstra's Algorithm.
-        * returns the length of the shortest path between src to dest
-        * this method is for weighted graph.
-        * if no such path --> returns -1
-        *
-        * @param src  - start node
-        * @param dest - end (target) node
+        Returns the shortest path from node id1 to node id2 using Dijkstra's Algorithm
+        @param id1: The start node id
+        @param id2: The end node id
+        @return: The distance of the path, the path as a list
 
----------------
-6.       @Override
-        public List<node_data> shortestPath(int src, int dest) 
-        
-       //The method go through the vertices from the start node to the destination node
-        * by using Dijkstra's Algorithm.
-        * returns the shortest path between src to dest - as an ordered List of nodes:
-        * src--> n1-->n2-->...dest
-        * if no such path --> returns null;
-        * this method is for weighted graph.
-        *
-        * @param src  - start node
-        * @param dest - end (target) node
+---------------    
+### def connected_component(self, id1: int) -> list:  
 
----------------
-7.        @Override
-        public boolean save(String file)
+        Finds the Strongly Connected Component(SCC) that node id1 is a part of.
+        @param id1: The node id
+        @return: The list of nodes in the SCC
 
-        //Saves this weighted (directed) graph to the given
-        * file name - in JSON format
-        *
-        * @param file - the file name (may include a relative path).
-        * @return true - iff the file was successfully saved
+---------------  
+### def connected_components(self) -> List[list]:  
 
----------------
-8.       @Override
-        public boolean load(String file)
-        
-        // This method load a graph to this graph algorithm.
-        * if the file was successfully loaded - the underlying graph
-        * of this class will be changed (to the loaded one), in case the
-        * graph was not loaded the original graph should remain "as is".
-        *
-        * @param file - file name of JSON file
-        * @return true - iff the graph was successfully loaded.
+        Finds all the Strongly Connected Component(SCC) in the graph.
+        @return: The list all SCC
 
+---------------  
+### def plot_graph(self) -> None:  
 
+        Plots the graph.
+        If the nodes have a position, the nodes will be placed there.
+        Otherwise, they will be placed in a random but elegant manner.
+        @return: None
 
----------------
-9.
-        private void dfs(int key, directed_weighted_graph g)
-             
+---------------  
 
-             Function description
-             * Goes through all the vertices and sides of the graph.
-             * First check if we have passed the vertex in each operation of the recursion.
-             * Then marks the vertex we went through.
-             * He then goes through a loop on all of his neighbors.
-             * Performs on any vertex that houses the recursion.
-             * This action in recursion we always go back to the next neighbor
-             * and from there continue until finally he returns to the starting point.
-             * The time complexity of the algorithm is O(E+V) ,Because it goes through
-             * all the vertices and edges of the graph.
-             * <p>
-             * "p"- This is a marking we have passed.
-             *
-             * @param key-vertex start.
----------------
-10.
-        private void dijkstra(int start, int end) 
-
-        Function description
-        Dijkstra's algorithm useful to find the shortest path between two given nodes,
-         * in a weighted directed graph. It picks the unvisited vertex with the lowest distance,
-         * calculates the distance through it to each unvisited neighbor, and updates
-         * the neighbor's distance if smaller. Mark visited when done with neighbors.
-         * 'weight' - is for calculate the distance to this vertex.
-         * 'info' - is for mark if the vertex visited.
-         * 'path' - HashMap for each vertex to save his parent and rebuild into a list.
-         * Time complexity: O(E+VLOGV)
-
----------------
-11.
-        private void resetTI(directed_weighted_graph g)
-        
-        // * reset 'tag','info' and 'weight' fields of each node in a given graph.
-           * to reuse them for next time.
-
----------------
-12.
-        private directed_weighted_graph transpose(directed_weighted_graph g)
-        
-        // transpose the given graph by deep copy and flip the edges.
-        * use for isConnected algorithms
-        *
-        * @param g
-        * @return transGraph
-      
-------------------------------
