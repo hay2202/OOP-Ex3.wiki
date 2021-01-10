@@ -15,16 +15,19 @@ Responsible for the vertices of a graph
 
 **`#---------------------->**Realizations**<--------------------------#`**
 
---->constructor---> def __init__(self, id, tag=0, weight=0.0, info=None, pos=None) 
-ֿ#Initializes the values of the class
+### def __init__(self, id, tag=0, weight=0.0, info=None, pos=None).   
+ֿInitializes the values of the class
 
-------------------> def __str__(self):
-#This method returns the string representation of the object
+------------------
+### def __str__(self):  
+This method returns the string representation of the object
 
-------------------> def __repr__(self):
-#function returns the object representation in string format
+------------------ 
+### def __repr__(self):  
+function returns the object representation in string format. 
 
-------------------> def __lt__(self, other):
-#Returns the greater weight
+------------------   
+### def __lt__(self, other):
+Returns the greater weight
 
 
