@@ -28,6 +28,7 @@ function returns the object representation in string format.
 
 ------------------   
 ### def __lt__(self, other):
-Returns the greater weight
+Returns the greater weight  
 
 
+### - [For to implementaion node](https://github.com/hay2202/OOP-Ex3/blob/master/src/node.py)
