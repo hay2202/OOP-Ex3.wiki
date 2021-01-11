@@ -1,6 +1,6 @@
 **wiki**
   * [Home]()
-  * [Results of test]()
+  * [Comparison results]()
 
 **src**
 
