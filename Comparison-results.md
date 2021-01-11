@@ -1,0 +1,5 @@
+[for pdf](https://github.com/hay2202/OOP-Ex3/blob/master/doc/Comparison%20%20Graphs.pdf)
+![](https://github.com/hay2202/OOP-Ex3/blob/master/doc/Comparison%20%20Graphs1.jpg)  
+![](https://github.com/hay2202/OOP-Ex3/blob/master/doc/Comparison%20%20Graphs2.jpg)  
+![](https://github.com/hay2202/OOP-Ex3/blob/master/doc/Comparison%20%20Graphs3.jpg)  
+[for pdf](https://github.com/hay2202/OOP-Ex3/blob/master/doc/Comparison%20%20Graphs.pdf)
