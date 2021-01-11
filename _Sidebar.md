@@ -1,6 +1,6 @@
 **wiki**
   * [Home]()
-  * [Comparison results](https://github.com/hay2202/OOP-Ex3/blob/master/doc/Comparison%20%20Graphs.pdf)
+  * [Comparison results](https://github.com/hay2202/OOP-Ex3/wiki/Comparison-results)
 
 **src**
 
