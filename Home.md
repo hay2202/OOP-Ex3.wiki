@@ -1,6 +1,8 @@
 Welcome to the OOP-Ex3 wiki!
 
-This project is divided into one parts src.
+This project is divided into one parts src,  
+and  of algorithm tests in both languages and networkX.  
+For results, click -> [Comparison results](https://github.com/hay2202/OOP-Ex3/wiki/Comparison-results)
 
 ## The src
 
